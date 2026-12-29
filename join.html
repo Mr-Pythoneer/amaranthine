@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Amaranthine</title>
+<meta property="og:title" content="Amaranthine">
+<link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/house.css">
+<style>
+body{background:var(--marigold) url(assets/wall-day.svg) center top;font-size:22px;line-height:1.45}
+main{width:min(32rem,100% - 32px);margin:0 auto;padding:22px 0 60px}
+.mark{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:1rem;margin:0 0 18px}.mark img{width:52px;height:52px}
+.card{background:var(--print);border:var(--line);border-radius:22px;padding:24px 22px}
+h1{font-size:clamp(2rem,9vw,2.7rem);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px}
+ol{list-style:none;margin:22px 0 0;padding:0}li{border-top:var(--line);padding:20px 0 24px}
+h2{display:flex;gap:12px;align-items:flex-start;font:600 1.25rem/1.3 var(--sans);margin:0 0 8px}
+h2 span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--cream);margin-top:-3px}
+.btn{display:flex;justify-content:center;text-align:center;min-height:68px;font-size:1.3rem;margin-top:14px}
+.after{color:var(--soft);font-size:1rem;border-top:var(--line);padding-top:18px;margin:0}
+.stop{background:var(--sky-pale);border:var(--line);border-radius:14px;padding:16px 18px;margin:16px 0 0;font-weight:600}
+[hidden]{display:none!important}
+:lang(ja) :is(h1,h2){word-break:auto-phrase}:lang(ko) :is(h1,h2,p){word-break:keep-all}
+:is(:lang(ja),:lang(ko),:lang(zh-Hans),:lang(zh-Hant)) h1{font-family:'Erica One',var(--sans);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<p class="mark"><img src="assets/lotus.svg" alt="">AMARANTHINE</p>
+<div class="card">
+<h1 data-t="title">Join your family</h1>
+<p data-t="lede">Your family is setting up Amaranthine for you.</p>
+<p class="stop" id="stop" role="status" hidden></p>
+<div id="steps"><ol>
+<li><h2><span>1</span><b data-t="get">Get the app</b></h2><p data-t="getSub">Skip this if you already have it.</p><a class="btn" id="store" href="https://apps.apple.com/app/id6842224543" data-t="getButton">Open the App Store</a></li>
+<li><h2><span>2</span><b data-t="openTitle">Come back here and tap this</b></h2><p data-t="openSub">If your iPhone asks, tap “Open”.</p><a class="btn main" id="open" href="#" data-t="open">Open Amaranthine</a></li>
+</ol><p class="after" data-t="after">The link works once, for 24 hours. If it has stopped working, ask your family for a new one.</p></div>
+</div>
+</main>
+<script>
+(function () {
+  var W = {"en":{"title":"Join your family","lede":"Your family is setting up Amaranthine for you.","get":"Get the app","getSub":"Skip this if you already have it.","getButton":"Open the App Store","openTitle":"Come back here and tap this","open":"Open Amaranthine","openSub":"If your iPhone asks, tap “Open”.","after":"The link works once, for 24 hours. If it has stopped working, ask your family for a new one.","bad":"This link isn’t complete. Ask your family to send it again.","wechat":"WeChat can’t open the app. Tap ··· at the top right, then “Open in Browser”.","elsewhere":"Open this link on your iPhone. Amaranthine works on iPhone only."},"es":{"title":"Únase a su familia","lede":"Su familia está preparando Amaranthine para usted.","get":"Descargue la aplicación","getSub":"Si ya la tiene, pase al siguiente paso.","getButton":"Abrir el App Store","openTitle":"Vuelva aquí y toque este botón","open":"Abrir Amaranthine","openSub":"Si el iPhone pregunta, toque “Abrir”.","after":"El enlace sirve una sola vez, durante 24 horas. Si ya no funciona, pida otro a su familia.","bad":"Este enlace no está completo. Pida a su familia que lo envíe otra vez.","wechat":"WeChat no puede abrir la aplicación. Toque ··· arriba a la derecha y luego la opción de abrir en el navegador.","elsewhere":"Abra este enlace en su iPhone. Amaranthine solo funciona en iPhone."},"fr":{"title":"Rejoignez votre famille","lede":"Votre famille prépare Amaranthine pour vous.","get":"Installez l’application","getSub":"Si vous l’avez déjà, passez à la suite.","getButton":"Ouvrir l’App Store","openTitle":"Revenez ici et touchez ce bouton","open":"Ouvrir Amaranthine","openSub":"Si l’iPhone demande, touchez « Ouvrir ».","after":"Le lien sert une seule fois, pendant 24 heures. S’il ne marche plus, demandez-en un autre à votre famille.","bad":"Ce lien n’est pas complet. Demandez à votre famille de le renvoyer.","wechat":"WeChat ne peut pas ouvrir l’application. Touchez ··· en haut à droite, puis l’option pour ouvrir dans le navigateur.","elsewhere":"Ouvrez ce lien sur votre iPhone. Amaranthine fonctionne uniquement sur iPhone."},"zh-Hans":{"title":"和家人连在一起","lede":"家人正在为您设置 Amaranthine。","get":"下载应用","getSub":"已经有了就跳过这一步。","getButton":"打开 App Store","openTitle":"回到这里，点这个按钮","open":"打开 Amaranthine","openSub":"如果 iPhone 询问，请点“打开”。","after":"链接只能用一次，24小时内有效。如果打不开了，请家人再发一个。","bad":"这个链接不完整，请家人重新发一次。","wechat":"微信里打不开应用。请点右上角的 ···，再选“在浏览器打开”。","elsewhere":"请在您的 iPhone 上打开这个链接。Amaranthine 只能在 iPhone 上使用。"},"zh-Hant":{"title":"和家人連在一起","lede":"家人正在為您設定 Amaranthine。","get":"下載 App","getSub":"已經有了就略過這一步。","getButton":"打開 App Store","openTitle":"回到這裡，點這個按鈕","open":"打開 Amaranthine","openSub":"如果 iPhone 詢問，請點「打開」。","after":"連結只能用一次，24小時內有效。如果打不開了，請家人再傳一個。","bad":"這個連結不完整，請家人重新傳一次。","wechat":"微信裡打不開 App。請點右上角的 ···，再選擇在瀏覽器中打開。","elsewhere":"請在您的 iPhone 上打開這個連結。Amaranthine 只能在 iPhone 上使用。"},"ja":{"title":"ご家族とつながりましょう","lede":"ご家族がAmaranthineを準備しています。","get":"アプリを入れます","getSub":"もう入っている方は、次へ進んでください。","getButton":"App Storeを開く","openTitle":"ここに戻って、このボタンをタップ","open":"Amaranthineを開く","openSub":"iPhoneに聞かれたら、「開く」をタップしてください。","after":"リンクは1回だけ、24時間使えます。使えなくなったら、ご家族に新しいリンクを頼んでください。","bad":"リンクが途中で切れています。ご家族にもう一度送ってもらってください。","wechat":"WeChatからはアプリを開けません。右上の「···」をタップして、ブラウザで開いてください。","elsewhere":"このリンクはiPhoneで開いてください。AmaranthineはiPhone専用です。"},"ko":{"title":"가족과 연결하세요","lede":"가족이 Amaranthine을 준비하고 있어요.","get":"앱을 받으세요","getSub":"이미 있으면 다음으로 넘어가세요.","getButton":"App Store 열기","openTitle":"여기로 돌아와서 이 버튼을 누르세요","open":"Amaranthine 열기","openSub":"iPhone이 물어보면 “열기”⁠를 누르세요.","after":"링크는 한 번만, 24시간 동안 쓸 수 있어요. 더 이상 안 되면 가족에게 새 링크를 부탁하세요.","bad":"링크가 온전하지 않아요. 가족에게 다시 보내 달라고 하세요.","wechat":"위챗에서는 앱을 열 수 없어요. 오른쪽 위의 ···을 누르고 브라우저에서 열어 주세요.","elsewhere":"이 링크는 iPhone에서 열어 주세요. Amaranthine은 iPhone에서만 쓸 수 있어요."}};
+  // The phone's own language, chosen the way the app does it (src/i18n/langs.ts).
+  var pick = 'en', ls = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < ls.length; i++) {
+    var l = ls[i].toLowerCase(), c = l.split('-')[0];
+    if (c === 'zh') { pick = /hant/.test(l) || (!/hans/.test(l) && /-(hk|mo|tw)$/.test(l)) ? 'zh-Hant' : 'zh-Hans'; break; }
+    if (W[c]) { pick = c; break; }
+  }
+  var w = W[pick], $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = pick;
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = w[e.getAttribute('data-t')]; });
+
+  function show() {
+    // Only a token or a six-digit code ever goes into the app's address; anything else is refused.
+    var m = /^#([0-9a-f]{32,64}|[0-9]{6})$/i.exec(location.hash);
+    var ua = navigator.userAgent;
+    var stop = !m ? w.bad : /MicroMessenger/i.test(ua) ? w.wechat : !/iPhone|iPod/.test(ua) ? w.elsewhere : '';
+    $('stop').textContent = stop;
+    $('stop').hidden = !stop;
+    $('steps').hidden = !!stop;
+    if (m) $('open').href = 'amaranthine://link/' + m[1].toLowerCase();
+  }
+  show();
+  window.addEventListener('hashchange', show);
+})();
+</script>
+</body>
+</html>
