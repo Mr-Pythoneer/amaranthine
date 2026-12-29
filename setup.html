@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up Amaranthine</title>
+<link rel="stylesheet" href="assets/house.css">
+<script>
+// The visitor's own language, chosen the way the app does it (src/i18n/langs.ts).
+(function () {
+  var pick = 'en', ls = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < ls.length; i++) {
+    var t = ls[i].toLowerCase(), c = t.split('-')[0];
+    if (c === 'zh') { pick = /hant/.test(t) || (!/hans/.test(t) && /-(hk|mo|tw)$/.test(t)) ? 'zh-Hant' : 'zh-Hans'; break; }
+    if (['en', 'es', 'fr', 'ja', 'ko'].indexOf(c) >= 0) { pick = c; break; }
+  }
+  location.replace('setup/' + pick + '.html' + location.hash);
+})();
+</script>
+</head>
+<body style="background:var(--print)"><main style="padding:40px 20px"><p><a href="setup/en.html" lang="en">English</a></p><p><a href="setup/es.html" lang="es">Español</a></p><p><a href="setup/fr.html" lang="fr">Français</a></p><p><a href="setup/zh-Hans.html" lang="zh-Hans">简体中文</a></p><p><a href="setup/zh-Hant.html" lang="zh-Hant">繁體中文</a></p><p><a href="setup/ja.html" lang="ja">日本語</a></p><p><a href="setup/ko.html" lang="ko">한국어</a></p></main></body>
+</html>
