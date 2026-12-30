@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Amaranthine</title>
+<meta property="og:title" content="Amaranthine">
+<link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/house.css">
+<style>
+body{background:var(--marigold) url(assets/wall-day.svg) center top;font-size:22px;line-height:1.45}
+main{width:min(32rem,100% - 32px);margin:0 auto;padding:22px 0 60px}
+.mark{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.2em;font-size:1rem;margin:0 0 18px}.mark img{width:52px;height:52px}
+.card{background:var(--print);border:var(--line);border-radius:22px;padding:24px 22px}
+h1{font-size:clamp(2rem,9vw,2.7rem);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px}
+ol{list-style:none;margin:22px 0 0;padding:0}li{border-top:var(--line);padding:20px 0 24px}
+h2{display:flex;gap:12px;align-items:flex-start;font:600 1.25rem/1.3 var(--sans);margin:0 0 8px}
+h2 span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--cream);margin-top:-3px}
+.btn{display:flex;justify-content:center;text-align:center;min-height:68px;font-size:1.3rem;margin-top:14px}
+.after{color:var(--soft);font-size:1rem;border-top:var(--line);padding-top:18px;margin:0}
+.stop{background:var(--sky-pale);border:var(--line);border-radius:14px;padding:16px 18px;margin:16px 0 0;font-weight:600}
+[hidden]{display:none!important}
+:lang(ja) :is(h1,h2){word-break:auto-phrase}:lang(ko) :is(h1,h2,p){word-break:keep-all}
+:is(:lang(ja),:lang(ko),:lang(zh-Hans),:lang(zh-Hant)) h1{font-family:'Erica One',var(--sans);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<p class="mark"><img src="assets/lotus.svg" alt="">AMARANTHINE</p>
+<div class="card">
+<h1 data-t="title">Join your family</h1>
+<p data-t="lede">You’ve been invited to help put together photos and stories for someone in your family.</p>
+<p class="stop" id="stop" role="status" hidden></p>
+<div id="steps"><ol>
+<li><h2><span>1</span><b data-t="get">Get the app</b></h2><p data-t="getSub">Skip this if you already have it.</p><a class="btn" id="store" href="https://apps.apple.com/app/id6842224543" data-t="getButton">Open the App Store</a></li>
+<li><h2><span>2</span><b data-t="openTitle">Come back here and tap this</b></h2><a class="btn main" id="open" href="#" data-t="open">Accept the invitation</a></li>
+</ol><p class="after" data-t="after">It works once, for 7 days. If it has stopped working, ask your family for a new one.</p></div>
+</div>
+</main>
+<script>
+(function () {
+  // Until the App Store has a version that can accept invitations (1.1.0 with sharing on), relatives
+  // need the TestFlight one. On release day, set TESTING to false: nothing else changes.
+  var TESTING = true, TESTFLIGHT = 'https://testflight.apple.com/join/AXjFHMaB';
+  var W = {"en":{"title":"Join your family","lede":"You’ve been invited to help put together photos and stories for someone in your family.","get":"Get the app","getSub":"Skip this if you already have it.","getButton":"Open the App Store","openTitle":"Come back here and tap this","open":"Accept the invitation","after":"It works once, for 7 days. If it has stopped working, ask your family for a new one.","bad":"This link isn’t complete. Ask your family to send it again.","wechat":"WeChat can’t open the app. Tap ··· at the top right, then “Open in Browser”.","elsewhere":"Open this link on your iPhone. Amaranthine works on iPhone.","testGet":"Get the test version","testSub":"The new version of Amaranthine is still being tested, so you get it through TestFlight, Apple’s app for test versions. You need it even if you already have Amaranthine.","testButton":"Open TestFlight"},"es":{"title":"Únete a tu familia","lede":"Tienes una invitación para ayudar a reunir fotos e historias para alguien de tu familia.","get":"Descarga la app","getSub":"Si ya la tienes, salta este paso.","getButton":"Abrir el App Store","openTitle":"Vuelve aquí y toca esto","open":"Aceptar la invitación","after":"Funciona una sola vez, durante 7 días. Si ya no funciona, pide una nueva a tu familia.","bad":"Este enlace no está completo. Pide a tu familia que lo envíe otra vez.","wechat":"WeChat no puede abrir la app. Toca ··· arriba a la derecha y luego la opción de abrir en el navegador.","elsewhere":"Abre este enlace en tu iPhone. Amaranthine funciona en iPhone.","testGet":"Descarga la versión de prueba","testSub":"La nueva versión de Amaranthine todavía está en pruebas, así que se descarga con TestFlight, la app de Apple para versiones de prueba. La necesitas aunque ya tengas Amaranthine.","testButton":"Abrir TestFlight"},"fr":{"title":"Rejoignez votre famille","lede":"On vous invite à réunir des photos et des histoires pour quelqu’un de votre famille.","get":"Installez l’app","getSub":"Passez cette étape si vous l’avez déjà.","getButton":"Ouvrir l’App Store","openTitle":"Revenez ici et touchez ce bouton","open":"Accepter l’invitation","after":"Elle fonctionne une seule fois, pendant 7 jours. Si elle ne fonctionne plus, demandez-en une nouvelle à votre famille.","bad":"Ce lien n’est pas complet. Demandez à votre famille de le renvoyer.","wechat":"WeChat ne peut pas ouvrir l’app. Touchez ··· en haut à droite, puis l’option pour ouvrir dans le navigateur.","elsewhere":"Ouvrez ce lien sur votre iPhone. Amaranthine fonctionne sur iPhone.","testGet":"Installez la version test","testSub":"La nouvelle version d’Amaranthine est encore en test : elle s’installe avec TestFlight, l’app d’Apple pour les versions test. Il vous la faut même si vous avez déjà Amaranthine.","testButton":"Ouvrir TestFlight"},"zh-Hans":{"title":"加入你的家庭","lede":"家人邀请你一起为家里的一位亲人整理照片和故事。","get":"下载 App","getSub":"如果已经有了，可以跳过这一步。","getButton":"打开 App Store","openTitle":"回到这里，点下面的按钮","open":"接受邀请","after":"链接只能用一次，7 天内有效。如果打不开了，请让家人重新发一个。","bad":"这个链接不完整。请让家人重新发一次。","wechat":"微信里打不开 App。请点右上角的 ···，再选“在浏览器打开”。","elsewhere":"请在 iPhone 上打开这个链接。Amaranthine 只能在 iPhone 上使用。","testGet":"下载测试版","testSub":"Amaranthine 的新版本还在测试，需要通过 TestFlight（Apple 的测试版 App）下载。即使已经有 Amaranthine，也要下载测试版。","testButton":"打开 TestFlight"},"zh-Hant":{"title":"加入您的家庭","lede":"家人邀請您一起為家裡的一位親人整理照片和故事。","get":"下載 App","getSub":"如果已經有了，可以跳過這一步。","getButton":"打開 App Store","openTitle":"回到這裡，點下面的按鈕","open":"接受邀請","after":"連結只能用一次，7 天內有效。如果打不開了，請家人重新傳一個。","bad":"這個連結不完整。請家人重新傳一次。","wechat":"微信裡打不開 App。請點右上角的 ···，再選在瀏覽器中打開。","elsewhere":"請在 iPhone 上打開這個連結。Amaranthine 只能在 iPhone 上使用。","testGet":"下載測試版","testSub":"Amaranthine 的新版本還在測試，需要透過 TestFlight（Apple 的測試版 App）下載。即使已經有 Amaranthine，也要下載測試版。","testButton":"打開 TestFlight"},"ja":{"title":"ご家族に参加","lede":"ご家族のひとりのために、写真と物語をいっしょに集めるための招待です。","get":"アプリを入れる","getSub":"すでに入っている場合は、とばしてください。","getButton":"App Storeを開く","openTitle":"ここに戻って、これをタップ","open":"招待を受ける","after":"1回だけ、7日間使えます。使えなくなったら、ご家族に新しい招待を送ってもらってください。","bad":"リンクが途中で切れています。ご家族にもう一度送ってもらってください。","wechat":"WeChatではアプリを開けません。右上の ··· をタップして、ブラウザで開いてください。","elsewhere":"このリンクはiPhoneで開いてください。AmaranthineはiPhoneで使えます。","testGet":"テスト版を入れる","testSub":"Amaranthineの新しいバージョンはまだテスト中のため、AppleのテストアプリTestFlightから入れます。すでにAmaranthineが入っている場合も、テスト版が必要です。","testButton":"TestFlightを開く"},"ko":{"title":"가족과 함께하세요","lede":"가족 중 한 분을 위해 사진과 이야기를 함께 모으자는 초대예요.","get":"앱 받기","getSub":"이미 있다면 건너뛰세요.","getButton":"App Store 열기","openTitle":"여기로 돌아와서 눌러 주세요","open":"초대 수락하기","after":"한 번만, 7일 동안 쓸 수 있어요. 더 이상 열리지 않으면 가족에게 새 초대를 부탁해 주세요.","bad":"링크가 완전하지 않아요. 가족에게 다시 보내 달라고 부탁해 주세요.","wechat":"WeChat에서는 앱을 열 수 없어요. 오른쪽 위 ···를 누른 다음 브라우저에서 열어 주세요.","elsewhere":"이 링크는 iPhone에서 열어 주세요. Amaranthine은 iPhone에서 쓸 수 있어요.","testGet":"테스트 버전 받기","testSub":"Amaranthine의 새 버전은 아직 테스트 중이라 Apple의 테스트용 앱인 TestFlight에서 받아요. 이미 Amaranthine이 있어도 테스트 버전이 필요해요.","testButton":"TestFlight 열기"}};
+  // The phone's own language, chosen the way the app does it (src/i18n/langs.ts).
+  var pick = 'en', ls = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < ls.length; i++) {
+    var l = ls[i].toLowerCase(), c = l.split('-')[0];
+    if (c === 'zh') { pick = /hant/.test(l) || (!/hans/.test(l) && /-(hk|mo|tw)$/.test(l)) ? 'zh-Hant' : 'zh-Hans'; break; }
+    if (W[c]) { pick = c; break; }
+  }
+  var w = W[pick], $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = pick;
+  if (TESTING) { w.get = w.testGet; w.getSub = w.testSub; w.getButton = w.testButton; $('store').href = TESTFLIGHT; }
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = w[e.getAttribute('data-t')]; });
+
+  function show() {
+    // Only an invitation's token ever goes into the app's address; anything else is refused.
+    var m = /^#([0-9a-f]{48})$/i.exec(location.hash);
+    var ua = navigator.userAgent;
+    var stop = !m ? w.bad : /MicroMessenger/i.test(ua) ? w.wechat : !/iPhone|iPod/.test(ua) ? w.elsewhere : '';
+    $('stop').textContent = stop;
+    $('stop').hidden = !stop;
+    $('steps').hidden = !!stop;
+    if (m) $('open').href = 'amaranthine://join/' + m[1].toLowerCase();
+  }
+  show();
+  window.addEventListener('hashchange', show);
+})();
+</script>
+</body>
+</html>
